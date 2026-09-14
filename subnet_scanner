@@ -1,0 +1,34 @@
+#!/bin/bash
+
+#Subnet Scanner v1
+#Scans a /24 network and finds live hosts
+#Usage: ./scanner.sh <subnet>
+
+
+if [ -z "$1" ];
+then
+    echo "Usage : $0 <subnet>"
+    exit 1
+fi
+
+SUBNET=$1
+
+echo "Scanning subnet ${SUBNET}.0/24"
+
+echo "Started at $(date)"
+
+COUNT=0
+
+for i in $(seq 1 254);
+do
+  ping -c1 -W1 ${SUBNET}.${i} &>/dev/null
+
+  if [ $? -eq 0 ]; then
+      echo "[+] ${SUBNET}.${i} is up"
+      COUNT = $((COUNT+1))
+  fi
+done
+
+
+echo "Scan complete!"
+echo "Finished at : $(date)"
