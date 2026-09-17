@@ -1,0 +1,58 @@
+
+# 🔍 Subnet Scanner
+
+A lightweight Bash-based network reconnaissance tool built as part of my cybersecurity learning journey.
+
+---
+
+## Versions
+
+### v1 — Ping Sweep
+Scans a /24 subnet and identifies live hosts using ICMP ping.
+
+```bash
+./scanner.sh 192.168.1
+```
+
+**Limitations:**
+- Only scans /24 (254 hosts)
+- No port scanning
+- No color output
+- Slow (sequential pings)
+
+---
+
+### v2 — Ping + Port Scan
+Adds TCP port scanning on common ports with color-coded output.
+
+```bash
+./scanner.sh 192.168.1
+```
+
+**Ports scanned:** 21, 22, 25, 53, 80, 443, 445, 3306, 3389, 8080
+
+**Limitations:**
+- Still limited to /24
+- Uses `/dev/tcp` - tries to open a TCP connection. If it succeeds, the port is open
+- No service version detection
+- No UDP scanning
+- Slow on large networks
+
+---
+## Setup
+```bash
+git clone https://github.com/YOUR_USERNAME/cybersecurity-journey
+cd cybersecurity-journey/projects
+chmod +x scanner.sh
+```
+
+## Roadmap
+- [ ] Add threading for faster scans
+- [ ] Add service banner grabbing
+- [ ] Add output to file (CSV/JSON)
+- [ ] Add UDP port scanning
+
+---
+
+*Built during cybersecurity sprint — Sept 2026*
+```
