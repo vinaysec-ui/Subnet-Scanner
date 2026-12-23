@@ -41,7 +41,7 @@ Adds TCP port scanning on common ports with color-coded output.
 ---
 ## Setup
 ```bash
-git clone https://github.com/vinaysec-ui/cybersecurity-journey
+git clone https://github.com/vinaysec-ui/Subnet-Scanner
 cd cybersecurity-journey/projects
 chmod +x scanner.sh
 ```
